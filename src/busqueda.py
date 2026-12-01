@@ -33,3 +33,17 @@ def buscar_por_apellido(texto):
         if apellido.startswith(buscado):
             coincidencias.append(i)
     return coincidencias
+
+
+def buscar_por_fecha(fecha):
+    """Devuelve la LISTA de posiciones de los pacientes cuya ultima visita fue en esa fecha.
+
+    La fecha se escribe dd/mm/aaaa. Puede haber varios pacientes el mismo dia, por eso
+    recorre todos y devuelve todas las coincidencias (busqueda secuencial).
+    """
+    fecha = fecha.strip()
+    coincidencias = []
+    for i in range(datos.cantidad()):
+        if datos.fechas[i] == fecha:
+            coincidencias.append(i)
+    return coincidencias
